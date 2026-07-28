@@ -1,0 +1,14 @@
+name: Docker Build Pipeline
+
+steps:
+
+  - name: Check Python Version
+    command: python --version
+
+
+  - name: Build Docker Image
+    command: docker build -t mini-cicd-app .
+
+
+  - name: Check Docker Images
+    command: docker images

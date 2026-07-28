@@ -1,0 +1,14 @@
+[
+    {
+        "step": "Check Python Version",
+        "status": "SUCCESS"
+    },
+    {
+        "step": "Build Docker Image",
+        "status": "SUCCESS"
+    },
+    {
+        "step": "Check Docker Images",
+        "status": "SUCCESS"
+    }
+]

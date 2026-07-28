@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini CI/CD Dashboard</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+
+body{
+
+    background:#0f172a;
+    color:white;
+}
+
+
+/* Header */
+
+.header{
+
+    background:#111827;
+    padding:30px;
+    text-align:center;
+    border-bottom:1px solid #334155;
+
+}
+
+
+.header h1{
+
+    font-size:36px;
+    color:#38bdf8;
+
+}
+
+
+.header p{
+
+    color:#94a3b8;
+    margin-top:10px;
+
+}
+
+
+
+/* Dashboard Cards */
+
+.container{
+
+    padding:30px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+
+
+.card{
+
+    background:#1e293b;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.3);
+
+}
+
+
+
+.card h3{
+
+    color:#94a3b8;
+
+    font-size:15px;
+
+}
+
+
+.card .number{
+
+    font-size:35px;
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+}
+
+
+
+/* Colors */
+
+.success{
+
+    color:#22c55e;
+
+}
+
+
+.failed{
+
+    color:#ef4444;
+
+}
+
+
+
+.warning{
+
+    color:#facc15;
+
+}
+
+
+
+/* Table */
+
+
+.history{
+
+    margin:30px;
+
+    background:#1e293b;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+
+.history h2{
+
+    padding:20px;
+
+    color:#38bdf8;
+
+}
+
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+
+th{
+
+    background:#334155;
+
+    padding:15px;
+
+}
+
+
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #475569;
+
+}
+
+
+
+tr:hover{
+
+    background:#273449;
+
+}
+
+
+
+/* Status badge */
+
+
+.badge{
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+}
+
+
+
+.green{
+
+    background:#14532d;
+
+    color:#4ade80;
+
+}
+
+
+
+.red{
+
+    background:#7f1d1d;
+
+    color:#f87171;
+
+}
+
+
+
+/* Footer */
+
+
+.footer{
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#64748b;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+<h1>🚀 Mini CI/CD Runner</h1>
+
+<p>DevOps Automation Dashboard</p>
+
+</div>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h3>Total Builds</h3>
+
+<div class="number">
+
+{{ builds|length }}
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Latest Build</h3>
+
+<div class="number">
+
+{% if builds %}
+
+#{{ builds[-1].build }}
+
+{% else %}
+
+No Build
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>Pipeline Status</h3>
+
+
+{% if builds %}
+
+{% if builds[-1].status == "SUCCESS" %}
+
+<div class="number success">
+
+✅ SUCCESS
+
+</div>
+
+
+{% else %}
+
+<div class="number failed">
+
+❌ FAILED
+
+</div>
+
+
+{% endif %}
+
+
+{% else %}
+
+<div class="number warning">
+
+Waiting
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Latest Duration</h3>
+
+
+<div class="number">
+
+
+{% if builds %}
+
+{{ builds[-1].duration }}s
+
+{% else %}
+
+--
+
+{% endif %}
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="history">
+
+
+<h2>
+📦 Build History
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+Build
+</th>
+
+<th>
+Status
+</th>
+
+<th>
+Duration
+</th>
+
+<th>
+Time
+</th>
+
+
+</tr>
+
+
+
+{% for build in builds %}
+
+
+<tr>
+
+
+<td>
+
+#{{ build.build }}
+
+</td>
+
+
+
+<td>
+
+
+{% if build.status == "SUCCESS" %}
+
+
+<span class="badge green">
+
+SUCCESS ✓
+
+</span>
+
+
+
+{% else %}
+
+
+<span class="badge red">
+
+FAILED ✗
+
+</span>
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+
+<td>
+
+{{ build.duration }} sec
+
+</td>
+
+
+
+<td>
+
+{{ build.time }}
+
+</td>
+
+
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+</div>
+
+
+
+<div class="footer">
+
+Built with Python • FastAPI • Docker • CI/CD
+
+</div>
+
+
+
+</body>
+
+</html>
